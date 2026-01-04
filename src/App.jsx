@@ -1,5 +1,5 @@
 import React from 'react'
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
 import AuthProvider from './auth/AuthProvider'
 import CategoryList from './pages/CategoryList'
 import CategoryForm from './pages/CategoryForm'
@@ -21,6 +21,16 @@ import TeamForm from './pages/TeamForm'
 import ProcessList from './pages/ProcessList'
 import ProcessForm from './pages/ProcessForm'
 import MainLayout from './layouts/MainLayout'
+import { useAuth } from './context/AuthContext'
+
+const RootRedirect = () => {
+  const { isAuthenticated } = useAuth()
+  
+  if (isAuthenticated) {
+    return <Navigate to="/dashboard" replace />
+  }
+  return <Navigate to="/login" replace />
+}
 
 export default function App(){
   return (
@@ -28,7 +38,7 @@ export default function App(){
       <BrowserRouter>
         <div className="app">
           <Routes>
-            <Route path="/" element={<Home />} />
+            <Route path="/" element={<RootRedirect />} />
             <Route path="/login" element={<PublicRoute><Login /></PublicRoute>} />
             <Route path="/dashboard" element={<PrivateRoute><MainLayout><Dashboard /></MainLayout></PrivateRoute>} />
             <Route path="/dashboard/company-profile" element={<PrivateRoute><MainLayout><CompanyProfile /></MainLayout></PrivateRoute>} />

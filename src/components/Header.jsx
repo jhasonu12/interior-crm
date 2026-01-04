@@ -55,9 +55,9 @@ const Header = ({ toggleMobileSidebar }) => {
             <Link to={"/"} className="main-logo flex shrink-0 items-center">
               <img
                 className="ml-[5px] flex-none"
-                src="https://cdn.quality.healfate.in/web/_next/static/assets/mainimg/images/logo.png"
+                src="https://res.cloudinary.com/dtooio0lq/image/upload/v1767157271/mint/ruqeclcfiuxqwjhyjxpz.png"
                 alt="logo"
-                style={{ width: "9rem" }}
+                style={{ width: "7rem" }}
               />
             </Link>
           </div>

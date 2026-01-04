@@ -97,7 +97,7 @@ const Sidebar = ({ isSemiDark = false, isOpen = true, setIsOpen = () => {}, togg
               >
                 <div className="flex items-center">
                   <SupermanIcon />
-                  <span className="text-black ltr:pl-3 rtl:pr-3 dark:text-[#506690] dark:group-hover:text-white-dark">Dashboard</span>
+                  <span className="text-black pl-3 rtl:pr-3 dark:text-[#506690] dark:group-hover:text-white-dark">Dashboard</span>
                 </div>
                 <div className={`rtl:rotate-180 ${activeDropdown === "dashboard" ? "!rotate-90" : ""}`}>
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -110,6 +110,28 @@ const Sidebar = ({ isSemiDark = false, isOpen = true, setIsOpen = () => {}, togg
                   <li>
                     <Link to="/dashboard">Overview</Link>
                   </li>
+                </ul>
+              )}
+            </li>
+
+            <li className="menu nav-item">
+              <button
+                type="button"
+                className={`nav-link group ${activeDropdown === "menu" ? "bg-[#f0f0f0] dark:bg-[#1f2937] text-primary" : ""}`}
+                onClick={() => toggleDropdown("menu")}
+              >
+                <div className="flex items-center">
+                  <SupermanIcon />
+                  <span className="text-black pl-3 rtl:pr-3 dark:text-[#506690] dark:group-hover:text-white-dark">Menu</span>
+                </div>
+                <div className={`rtl:rotate-180 ${activeDropdown === "menu" ? "!rotate-90" : ""}`}>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9 5L15 12L9 19" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"></path>
+                  </svg>
+                </div>
+              </button>
+              {activeDropdown === "menu" && (
+                <ul className="sub-menu text-gray-500">
                   <li>
                     <Link to="/dashboard/company-profile">Company Profile</Link>
                   </li>
@@ -133,7 +155,6 @@ const Sidebar = ({ isSemiDark = false, isOpen = true, setIsOpen = () => {}, togg
                   </li>
                   <li>
                     <Link to="/dashboard/categories">Project Categories</Link>
-                              {/* Add more sections below as needed */}
                   </li>
                 </ul>
               )}
